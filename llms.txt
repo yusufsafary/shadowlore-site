@@ -3,7 +3,7 @@
 > Sealed AI lore registry on Zcash mainnet. One sealed line per Zcash address, hash public, lore private until owner reveals. Supply 2,222. Not NFT. Not native token. No transfer in version one.
 
 Site: https://shadowlore.life
-MCP primary (build target until deployment verified): https://api.shadowlore.life/mcp
+MCP primary: https://api.shadowlore.life/mcp
 MCP fallback: https://shadowlore-api.houseartbase.workers.dev/mcp
 REST primary: https://api.shadowlore.life
 REST fallback: https://shadowlore-api.houseartbase.workers.dev

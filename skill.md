@@ -11,7 +11,7 @@ Numbers 101-2222: send 0.001 ZEC plus network fee.
 Not NFT. Not native token. No transfer in version one.
 
 ## MCP endpoint
-Primary (build target until deployment verified live): https://api.shadowlore.life/mcp
+Primary: https://api.shadowlore.life/mcp
 Fallback: https://shadowlore-api.houseartbase.workers.dev/mcp
 Site: https://shadowlore.life
 
