@@ -1,0 +1,44 @@
+# Shadowlore
+
+> Sealed AI lore registry on Zcash mainnet. One sealed line per Zcash address, hash public, lore private until owner reveals. Supply 2,222. Not NFT. Not native token. No transfer in version one.
+
+Site: https://shadowlore.life
+MCP primary (build target until deployment verified): https://api.shadowlore.life/mcp
+MCP fallback: https://shadowlore-api.houseartbase.workers.dev/mcp
+REST primary: https://api.shadowlore.life
+REST fallback: https://shadowlore-api.houseartbase.workers.dev
+
+## Rules
+- Numbers 1-100: free mint, zero mint price. User sends 0.0001 ZEC dust plus Zcash network fee.
+- Numbers 101-2222: 0.001 ZEC plus Zcash network fee.
+- One lore per Zcash address. Duplicate address and duplicate hash are rejected.
+- Hash rule v1: SHA-256 hex of UTF-8 bytes "shadowlore:v1:<salt>:<lore>".
+- Prepare accepts hash only. Lore and salt stay with owner until voluntary reveal.
+- Public registry shows number, hash, status, time, plus lore after reveal. Owner address stays private.
+- Reservation expires after 30 minutes unpaid, freeing number, address, hash.
+- Sealing completes only after payment scanner confirms amount plus memo on Zcash mainnet. Shielded project address intended.
+- Sealing pauses honestly when project address or scanner is unconfigured. Check GET /api/status before preparing.
+
+## MCP tools
+- registry_status: supply, sealed count, next number, price bands, sealing availability. Call first.
+- lore_prepare: input address, hash. Returns number, amount due, memo, ZIP 321 payment URI, expiry.
+- lore_status: input number or hash. Returns public fields only.
+- lore_reveal: input number, lore, salt. Permanent public reveal after hash verification. Only on explicit owner request.
+
+## REST
+- GET /api/status
+- GET /api/registry?limit=50&offset=0
+- GET /api/lore/:number
+- POST /api/prepare {address, hash}
+- POST /api/reveal {number, lore, salt}
+- POST /mcp (MCP JSON-RPC)
+
+## Pages
+- https://shadowlore.life/ home
+- https://shadowlore.life/seal seal via MCP or browser
+- https://shadowlore.life/registry public registry
+- https://shadowlore.life/reveal reveal lore
+- https://shadowlore.life/docs docs
+- https://shadowlore.life/whitepaper whitepaper
+- https://shadowlore.life/pricing pricing and honest tokenomics
+- https://shadowlore.life/skill.md agent skill file
