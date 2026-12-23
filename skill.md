@@ -14,6 +14,7 @@ Not NFT. Not native token. No transfer in version one.
 Primary: https://api.shadowlore.life/mcp
 Fallback: https://shadowlore-api.houseartbase.workers.dev/mcp
 Site: https://shadowlore.life
+Official X: https://x.com/shadowloreMCP (@shadowloreMCP)
 
 ## Workflow
 1. Call registry_status. If sealing_open is false, report sealing_note plainly and stop. Never invent a payment address.
